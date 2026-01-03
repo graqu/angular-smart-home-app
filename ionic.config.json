@@ -1,0 +1,7 @@
+{
+  "name": "home-simplify-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
