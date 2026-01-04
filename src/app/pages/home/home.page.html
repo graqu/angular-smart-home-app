@@ -20,7 +20,7 @@
       <p>Welcome to your home</p>
     </ion-label>
   </ion-item>
-  
+
   <ion-card class="weather-card ion-padding-vertical">
     <ion-item lines="none">
       <ion-icon slot="start" color="secondary" name="cloud-outline"></ion-icon>
@@ -30,17 +30,32 @@
       </ion-label>
       <ion-text color="secondary" slot="end">22°</ion-text>
     </ion-item>
-      <ion-grid>
-        <ion-row class="ion-text-center weather-details">
-          <ion-col>27°C <span class="label">Sensible</span></ion-col>
-          <ion-col>4% <span class="label">Precipitation</span></ion-col>
-          <ion-col>66% <span class="label">Humidity</span></ion-col>
-          <ion-col>16km/h <span class="label">Wind</span></ion-col>
-        </ion-row>
-      </ion-grid>
+    <ion-grid>
+      <ion-row class="ion-text-center weather-details">
+        <ion-col>27°C <span class="label">Sensible</span></ion-col>
+        <ion-col>4% <span class="label">Precipitation</span></ion-col>
+        <ion-col>66% <span class="label">Humidity</span></ion-col>
+        <ion-col>16km/h <span class="label">Wind</span></ion-col>
+      </ion-row>
+    </ion-grid>
   </ion-card>
   <ion-item-divider>
     <ion-label>Your Rooms</ion-label>
   </ion-item-divider>
-</ion-content>
 
+  <ion-grid>
+    <ion-row>
+      @for (room of rooms(); track $index) {
+      <ion-col size="6">
+        <app-room-card [room]="room"></app-room-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+    <ion-fab-button class="shadow-button" color="danger" size="large">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

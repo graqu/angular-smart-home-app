@@ -1,0 +1,16 @@
+<ion-card
+  class="room-card"
+  [class.selected]="room().selected"
+  [routerLink]="href()"
+>
+  <ion-col>
+    <ion-avatar class="ion-align-self-center">
+      <img [src]="imagePath()" alt="{{ room().name }}" />
+    </ion-avatar>
+
+    <ion-label class="ion-margin-vertical">
+      <ion-note>{{ room().name }}</ion-note>
+      <p>{{ room().deviceCount }} Devices</p>
+    </ion-label>
+  </ion-col>
+</ion-card>
