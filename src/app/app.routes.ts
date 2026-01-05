@@ -8,10 +8,20 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    loadComponent: () => import('./pages/home/home.page').then( m => m.HomePage)
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./pages/home/home.page').then(m => m.HomePage)
+
+      },
+      {
+        path: 'room-detail/:id',
+        loadComponent: () => import('./pages/home/room-detail/room-detail.page').then(m => m.RoomDetailPage)
+      },
+    ],
   },
   {
     path: 'room-detail',
-    loadComponent: () => import('./pages/home/room-detail/room-detail.page').then( m => m.RoomDetailPage)
+    loadComponent: () => import('./pages/home/room-detail/room-detail.page').then(m => m.RoomDetailPage)
   },
 ];
