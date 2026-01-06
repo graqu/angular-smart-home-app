@@ -1,26 +1,26 @@
 <ion-card>
   <ion-col class="ion-padding">
     <ion-thumbnail>
-      <img [src]="" alt="{{ device().name }}" />
+      <img [src]="deviceImagePath()" alt="{{ device().name }}" />
     </ion-thumbnail>
-  </ion-col>
 
-  <ion-label class="ion-margin-top">
-    <ion-note>
-      {{ device().name }}
-    </ion-note>
-    <ion-text color="medium">
-      <p>
-        <ion-toggle
-          name="status"
-          color="success"
-          justify="space-between"
-          [(ngModel)]="device().status"
-          (ionChange)="toggleDevice(device(), $event)"
-        >
-          {{ device().status ? "On" : "Off" }}
-        </ion-toggle>
-      </p>
-    </ion-text>
-  </ion-label>
+    <ion-label class="ion-margin-top">
+      <ion-note>
+        {{ device().name }}
+      </ion-note>
+      <ion-text color="medium">
+        <p>
+          <ion-toggle
+            name="status"
+            color="success"
+            justify="space-between"
+            [(ngModel)]="device().status"
+            (ionChange)="toggleDevice(device(), $event)"
+          >
+            {{ device().status ? "On" : "Off" }}
+          </ion-toggle>
+        </p>
+      </ion-text>
+    </ion-label>
+  </ion-col>
 </ion-card>

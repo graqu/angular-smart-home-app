@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, Signal, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonCol, IonRow, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton } from '@ionic/angular/standalone';
+import { IonContent, IonCol, IonRow, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonFab, IonFabButton, IonIcon } from '@ionic/angular/standalone';
 import { ActivatedRoute } from '@angular/router';
 import { ROOMS } from 'src/app/mock-data/room';
 import { Room } from 'src/app/interfaces/room';
@@ -14,7 +14,7 @@ import { DeviceCardComponent } from "src/app/components/device-card/device-card.
   templateUrl: './room-detail.page.html',
   styleUrls: ['./room-detail.page.scss'],
   standalone: true,
-  imports: [IonContent, IonRow, IonCol, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonBackButton, DeviceCardComponent]
+  imports: [IonIcon, IonContent, IonRow, IonCol, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonBackButton, DeviceCardComponent, IonFab, IonFabButton]
 })
 export class RoomDetailPage implements OnInit {
 

@@ -42,7 +42,7 @@ export const DEVICES: Device[] = [
     id: 6,
     roomId: 3,
     name: 'Ekspres do kawy',
-    icon: 'coffee',
+    icon: 'coffee-machine',
     status: false,
   },
 ];

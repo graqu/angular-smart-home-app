@@ -1,0 +1,25 @@
+ion-card {
+  border-radius: 25px;
+  ion-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    ion-thumbnail {
+      img {
+        object-fit: cover;
+      }
+    }
+    ion-label {
+      ion-note {
+        --color: var(--ion-text-color)
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      p {
+        margin-top: 10px;
+        font-size: 0.8rem;
+      }
+    }
+  }
+}

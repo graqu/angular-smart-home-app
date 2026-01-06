@@ -1,4 +1,4 @@
-import { Component, input, InputSignal, OnInit } from '@angular/core';
+import { Component, computed, input, InputSignal, OnInit, Signal } from '@angular/core';
 import { Device } from 'src/app/interfaces/device';
 import { IonCard, IonCol, IonThumbnail, IonToggle, IonLabel, IonText, IonNote } from "@ionic/angular/standalone";
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,9 @@ import { FormsModule } from '@angular/forms';
 export class DeviceCardComponent implements OnInit {
 
   readonly device: InputSignal<Device> = input.required()
+  readonly deviceImagePath: Signal<string> = computed(()=>{
+    return `assets/devices/${this.device().icon}.png`
+  })
 
   constructor() { }
 
