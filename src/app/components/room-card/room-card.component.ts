@@ -2,6 +2,8 @@ import { Component, computed, input, InputSignal, OnInit, Signal } from '@angula
 import { Room } from 'src/app/interfaces/room';
 import { IonCard, IonCol, IonAvatar, IonLabel, IonNote } from "@ionic/angular/standalone";
 import { RouterLink } from '@angular/router';
+import { addIcons } from 'ionicons';
+import { add } from 'ionicons/icons';
 
 @Component({
   selector: 'app-room-card',
@@ -15,7 +17,11 @@ export class RoomCardComponent implements OnInit {
   readonly href: Signal<(string | number)[]> = computed(() => ['/', 'home', 'room-detail', this.room().id])
   readonly imagePath: Signal<string> = computed(() => `assets/rooms/${this.room().image}`)
 
-  constructor() { }
+  constructor() {
+    addIcons({
+      add
+    })
+  }
 
   ngOnInit() { }
 

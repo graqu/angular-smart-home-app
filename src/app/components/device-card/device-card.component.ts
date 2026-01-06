@@ -13,11 +13,21 @@ import { FormsModule } from '@angular/forms';
 export class DeviceCardComponent implements OnInit {
 
   readonly device: InputSignal<Device> = input.required()
-  readonly deviceImagePath: Signal<string> = computed(()=>{
+  readonly deviceShortName: Signal<string> = computed(() => {
+    let shortName: string = this.device().name
+
+    if (shortName.length > 22) {
+      shortName = shortName.slice(0, 22) +'...'
+    }
+
+    return shortName
+  })
+  readonly deviceImagePath: Signal<string> = computed(() => {
     return `assets/devices/${this.device().icon}.png`
   })
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() { }
 
